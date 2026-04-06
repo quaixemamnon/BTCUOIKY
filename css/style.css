@@ -1,0 +1,117 @@
+:root {
+  --bg: #ffffff;
+  --text: #000;
+  --card: #f4f4f4;
+}
+
+body.dark {
+  --bg: #121212;
+  --text: #fff;
+  --card: #1e1e1e;
+}
+
+body {
+  margin: 0;
+  font-family: Arial;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* HEADER */
+header {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px;
+  background: #333;
+  color: white;
+}
+
+nav a {
+  color: white;
+  margin-right: 10px;
+}
+
+/* GRID */
+.container {
+  display: grid;
+  grid-template-columns: 250px 1fr;
+}
+
+/* SIDEBAR */
+aside {
+  padding: 15px;
+  background: var(--card);
+}
+
+/* MOVIE GRID */
+main {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 15px;
+  padding: 15px;
+}
+
+/* CARD */
+.card {
+  background: var(--card);
+  padding: 10px;
+  border-radius: 10px;
+  transition: 0.3s;
+  cursor: pointer;
+}
+
+.card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 10px gray;
+}
+
+.card img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+/* MODAL */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.7);
+}
+
+.hidden {
+  display: none;
+}
+
+.modal-content {
+  background: white;
+  margin: 10% auto;
+  padding: 20px;
+  width: 60%;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .container {
+    grid-template-columns: 1fr;
+  }
+}
+.modal-content {
+  background: var(--card);
+  margin: 5% auto;
+  padding: 20px;
+  width: 60%;
+  max-height: 80vh;
+  overflow-y: auto;
+  border-radius: 10px;
+  color: var(--text);
+  animation: fadeIn 0.3s ease;
+}
+
+.modal-content img {
+  width: 200px;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 10px;
+}
